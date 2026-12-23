@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Termovago's manifest. The recording lives in a foreground service with two types at once: "location" for the position and
+     "connectedDevice" for the Bluetooth thermometer; this way it carries on with the screen off. BLUETOOTH_SCAN is without
+     "neverForLocation": with that flag Android may hide some transmitters, and the location permission is needed anyway. INTERNET
+     is needed for the basemap, the weather and the links: the recordings leave the phone only with "Share the files", "Export
+     all" and "Create link", but whoever provides the basemap sees which areas are viewed or downloaded, and the weather service
+     receives the area rounded to about one kilometre. ACCESS_NETWORK_STATE tells whether there is a connection, to
+     switch to the downloaded map when there is none. allowBackup off: the recordings show where the user has been and must not
+     end up in Google's backup. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
+
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher" android:theme="@style/AppTheme" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".RecordingsActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".MapActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".AreaActivity" android:exported="false" android:screenOrientation="portrait" />
+        <!-- fullSensor: the chart follows the phone even with auto-rotate off. configChanges: when the phone is turned the screen
+             is not recreated, so the zoom is kept. -->
+        <activity android:name=".ChartActivity" android:exported="false" android:screenOrientation="fullSensor"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <service android:name=".RecordingService" android:exported="false"
+            android:foregroundServiceType="connectedDevice|location" />
+        <!-- Widget for the Home screen. exported: Home is another app and must be able to call it. -->
+        <receiver android:name=".WidgetTemperatura" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_temperature" />
+        </receiver>
+        <!-- Lends other apps only the files chosen with "Share the files", and only those in the recordings folder. -->
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.file"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/shared_files" />
+        </provider>
+    </application>
+</manifest>

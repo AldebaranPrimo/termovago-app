@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In the test app only the name changes, under the icon and at the top of the screen: this way it is not mistaken for the real
+     one. -->
+<resources>
+    <string name="app_name">Termovago prova</string>
+</resources>

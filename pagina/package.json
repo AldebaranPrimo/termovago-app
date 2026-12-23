@@ -1,0 +1,23 @@
+{
+  "name": "termovago-page",
+  "private": true,
+  "type": "module",
+  "description": "Page for viewing Termovago recordings on a PC: static files on Cloudflare.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "vite": "8.4.4",
+    "wrangler": "4.175.0"
+  }
+}

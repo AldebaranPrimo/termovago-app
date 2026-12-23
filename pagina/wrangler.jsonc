@@ -1,0 +1,17 @@
+// Publishing the page on Cloudflare: Cloudflare serves the static files, the rest goes through server/server.js, which keeps the
+// trips of the links in the KV store "TRIPS". The Durable Object "Quota" counts the links created each day.
+// To publish your own: create the store with "npx wrangler kv namespace create TRIPS", put its id below, and put your own domain in
+// "routes" (or remove "routes" and set "workers_dev" to true).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "termovago",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "termovago.example.com", "custom_domain": true }],
+  "main": "server/server.js",
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "kv_namespaces": [{ "binding": "TRIPS", "id": "your-kv-namespace-id" }],
+  "durable_objects": { "bindings": [{ "name": "QUOTA", "class_name": "Quota" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Quota"] }],
+}

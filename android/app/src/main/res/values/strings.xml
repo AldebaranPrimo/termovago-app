@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Base texts, in English: seen by anyone whose phone is in a language without a translation. To add one, copy this file to
+     values-<language>/strings.xml and translate it, without app_name; placeholders such as %1$s stay. LanguagesTest checks that
+     nothing is missing. -->
+<resources>
+    <string name="app_name" translatable="false">Termovago</string>
+    <!-- The language of this file: the names of days and months are written in it (Language). -->
+    <string name="language">en</string>
+
+    <!-- Main screen -->
+    <string name="start">Start recording</string>
+    <string name="stop">Stop</string>
+    <string name="change_thermometer">Change thermometer</string>
+    <string name="choose_thermometer">Choose the thermometer</string>
+    <string name="recordings_and_maps">Recordings and maps</string>
+    <string name="thermometer">Thermometer</string>
+    <string name="stopped">Recording stopped</string>
+    <string name="stopped_no_thermometer">Tap “Start recording” to look for nearby thermometers</string>
+    <string name="choose">Looking for nearby thermometers: tap the one to use</string>
+    <string name="listening">Waiting for the first signal…</string>
+    <string name="recording_status">Recording, last signal %1$d s ago</string>
+    <string name="silence">The thermometer has gone silent: it may be too far away.</string>
+    <string name="gps_lost">GPS has stopped updating your position: the current readings will not appear on the map.</string>
+    <string name="battery_saver">Battery saver is on: with the screen off the phone stops GPS, and your position is not recorded. Turn it off before you set out.</string>
+    <string name="bluetooth_off">Bluetooth is off: recording resumes by itself when it is back on.</string>
+    <string name="make_note">Note how it feels</string>
+    <string name="note_ready_made">How does it feel, here and now?</string>
+    <string name="colder">Colder</string>
+    <string name="warmer">Warmer</string>
+    <string name="humid_air">Humid air</string>
+    <string name="wind">Wind</string>
+    <string name="note_free_text">Or in your own words</string>
+    <string name="note_example">For example: cold hands</string>
+    <string name="note_saved">Note saved</string>
+    <string name="note_saved_without_place">Saved, but without a position: GPS is not up to date</string>
+    <string name="note_not_saved">The note could not be saved.</string>
+    <string name="open_battery_saver">Open battery saver</string>
+    <string name="gps">%1$d m, %2$d s ago</string>
+    <string name="gps_missing">waiting</string>
+    <string name="gps_waiting">Waiting for GPS…</string>
+    <string name="details">Humidity %1$d%%\nFeels like %2$.1f °C\nBattery %3$s\nSignal %4$d dBm\nGPS %5$s\nReadings %6$,d</string>
+    <string name="minutes_ago">−%1$d min</string>
+    <string name="now">now</string>
+    <string name="small_chart">Temperature chart, last 30 minutes. Tap to enlarge it.</string>
+    <string name="small_map">Map of where you are. Tap to see the whole route.</string>
+    <string name="nearby_thermometer">%1$s, %2$s °C\n%3$s, %4$d dBm</string>
+
+    <!-- List, map and full-screen chart -->
+    <string name="back">Go back</string>
+    <string name="go_to_chart">See the chart</string>
+    <string name="go_to_map">See the map</string>
+    <string name="settings">Recording settings</string>
+    <string name="title_heading">Title</string>
+    <string name="title_not_saved">The title could not be saved.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_title">No title</string>
+    <string name="weather">Weather</string>
+    <string name="weather_source">Weather data by Open-Meteo.com</string>
+    <string name="link">Link</string>
+    <string name="link_explanation">Publishes this recording on a web page, visible to anyone with the link. It lasts 30 days. The first and last 200 metres are hidden.</string>
+    <string name="link_active">%1$s\nExpires on %2$s</string>
+    <string name="create_link">Create link</string>
+    <string name="send_link">Send link</string>
+    <string name="delete_link">Delete link</string>
+    <string name="creating_link">Creating the link…</string>
+    <string name="link_too_short">Route too short: without the first and last 200 metres there is nothing left to show.</string>
+    <string name="link_too_many">Too many links created today. Try again tomorrow.</string>
+    <string name="link_not_created">The link could not be created. Check your connection and try again.</string>
+    <string name="link_deleted">Link deleted. It may stay visible for another minute.</string>
+    <string name="link_not_deleted">The link could not be deleted: it will expire by itself.</string>
+    <string name="sharing">Files</string>
+    <string name="share">Share the files</string>
+    <string name="deletion">Deletion</string>
+    <string name="delete_recording">Delete recording</string>
+    <string name="delete_forever">Delete forever</string>
+    <string name="delete_question">Delete “%1$s”?</string>
+    <string name="delete_warning">It will be erased from your phone and cannot be recovered.</string>
+    <string name="delete_while_recording">Stop the recording before deleting it.</string>
+    <string name="not_deleted">The recording could not be deleted.</string>
+    <string name="recordings">Recordings</string>
+    <string name="tap_recording">Tap one to see its map, give it a title, share it or delete it.</string>
+    <string name="no_recordings">There are no recordings yet. If you have exported some, import them with the icon at the top.</string>
+    <plurals name="summary">
+        <item quantity="one">%1$d reading, from %2$.1f to %3$.1f °C</item>
+        <item quantity="other">%1$,d readings, from %2$.1f to %3$.1f °C</item>
+    </plurals>
+    <string name="no_readings">No readings</string>
+    <string name="unreadable">The file cannot be read</string>
+    <string name="no_positions">None of the %1$,d readings has a reliable position: there is nothing to put on the map.</string>
+    <string name="tap_point">%1$,d readings. Tap a point to read it.</string>
+    <string name="tap_point_partial">%1$,d of %2$,d readings, the others have no position. Tap a point to read it.</string>
+    <string name="reading">%1$s: %2$.1f °C, humidity %3$d%%\nFeels like %4$.1f °C, not counting the wind</string>
+    <string name="min_label">min %1$.1f°</string>
+    <string name="max_label">max %1$.1f°</string>
+    <string name="in_purple">Your notes are in purple.</string>
+    <string name="in_grey">The first %1$.1f minutes are in grey: the thermometer was still settling.</string>
+    <string name="note">“%1$s”\n%2$s</string>
+    <string name="note_alone">%1$s, no reading nearby</string>
+    <string name="temperature">Temperature</string>
+    <string name="feels_like">Feels like</string>
+    <string name="humidity">Humidity</string>
+
+    <!-- Export and import of all the recordings -->
+    <string name="export_and_import">Export and import</string>
+    <string name="export_heading">Export</string>
+    <string name="export_explanation">Saves all recordings in a single file, with titles and notes.\n\nThe file contains where you have been: keep it somewhere private. Downloaded maps are not included, you can download them again.</string>
+    <string name="nothing_to_export">There are no recordings to export.</string>
+    <string name="export">Export all</string>
+    <string name="import_heading">Import</string>
+    <string name="import_explanation">Adds the recordings from an exported file. Those already on your phone stay as they are.</string>
+    <string name="import_all">Import from a file</string>
+    <string name="data_while_recording">Stop the recording before exporting or importing.</string>
+    <string name="exporting">Exporting the recordings…</string>
+    <string name="importing">Importing the recordings…</string>
+    <string name="close">Close</string>
+    <plurals name="exported">
+        <item quantity="one">%1$d recording exported. The file was read back and checked.</item>
+        <item quantity="other">%1$,d recordings exported. The file was read back and checked.</item>
+    </plurals>
+    <string name="not_exported">Export failed: the file was not saved correctly. Try again and choose a folder on your phone, for example Download.</string>
+    <plurals name="imported">
+        <item quantity="one">%1$d recording imported.</item>
+        <item quantity="other">%1$,d recordings imported.</item>
+    </plurals>
+    <plurals name="already_present">
+        <item quantity="one">%1$d was already on your phone, identical.</item>
+        <item quantity="other">%1$,d were already on your phone, identical.</item>
+    </plurals>
+    <plurals name="different">
+        <item quantity="one">%1$d was already on your phone but different from the one in the file: the one on your phone was kept.</item>
+        <item quantity="other">%1$,d were already on your phone but different from those in the file: those on your phone were kept.</item>
+    </plurals>
+    <string name="invalid_file">This is not a Termovago export, or the file is damaged. Nothing was imported.</string>
+    <string name="not_imported">Import failed, your phone may be out of space. You can repeat it: it does not create duplicates.</string>
+
+    <!-- Offline maps -->
+    <string name="offline_maps">Offline maps</string>
+    <string name="area_shown">Frame the area of your trip: everything you see is downloaded, %1$.0f × %2$.0f km.</string>
+    <string name="area_too_large">This area is too large to download at once: zoom in.</string>
+    <string name="area_offline">You need a connection to download an area.</string>
+    <string name="area_downloading">Downloading the area: %1$d%%</string>
+    <string name="area_done">Area downloaded: you will find it when there is no connection.</string>
+    <string name="area_too_heavy">This area is too heavy to download at once: zoom in and try again.</string>
+    <string name="area_error">Download failed: check your connection and try again.</string>
+    <string name="download_area">Download this area</string>
+    <string name="delete_maps">Delete the downloaded maps (%1$.0f MB)</string>
+    <string name="delete_maps_confirm">Tap again to delete them</string>
+
+    <!-- Notifications -->
+    <string name="channel">Recording in progress</string>
+    <string name="notification">Recording temperature and position</string>
+    <string name="notification_details">Feels like %2$.1f °C, humidity %1$d%%</string>
+    <string name="channel_below_zero">Below zero alert</string>
+
+    <!-- Widget -->
+    <string name="widget_stopped">Not recording. Tap to open.</string>
+    <string name="widget_description">The temperature while you record, with feels like and humidity.</string>
+    <string name="below_zero_text">%1$.1f °C at %2$s</string>
+    <string name="below_zero">Temperature below zero</string>
+    <string name="channel_battery_saver">Battery saver alert</string>
+    <string name="battery_saver_on">Battery saver is on</string>
+    <string name="battery_saver_on_text">Since %1$s GPS may stop when the screen is off. Tap to turn it off.</string>
+    <string name="note_battery_saver">Battery saver on: GPS may stop from here</string>
+    <!-- The weather at the start and at the end (Weather.line): the pieces are joined with a dot in between -->
+    <string name="weather_start">Start %1$s</string>
+    <string name="weather_end">End %1$s</string>
+    <string name="weather_missing">weather not downloaded yet</string>
+    <string name="weather_degrees">%1$.1f °C</string>
+    <string name="weather_degrees_feels_like">%1$.1f °C, feels like %2$.1f °C</string>
+    <string name="weather_clouds">%1$s (clouds %2$.0f%%)</string>
+    <string name="weather_rain">rain %1$.1f mm</string>
+    <string name="weather_sun">sun %1$.0f W/m²</string>
+    <string name="weather_wind">wind %1$.0f km/h</string>
+    <string name="weather_wind_gusts">wind %1$.0f km/h, gusts %2$.0f km/h</string>
+    <string name="sky_clear">clear sky</string>
+    <string name="sky_mainly_clear">mainly clear</string>
+    <string name="sky_partly_cloudy">partly cloudy</string>
+    <string name="sky_overcast">overcast</string>
+    <string name="sky_fog">fog</string>
+    <string name="sky_drizzle">drizzle</string>
+    <string name="sky_freezing_drizzle">freezing drizzle</string>
+    <string name="sky_rain">rain</string>
+    <string name="sky_freezing_rain">freezing rain</string>
+    <string name="sky_snow">snow</string>
+    <string name="sky_showers">showers</string>
+    <string name="sky_snow_showers">snow showers</string>
+    <string name="sky_thunderstorm">thunderstorm</string>
+    <string name="sky_thunderstorm_hail">thunderstorm with hail</string>
+    <string name="sky_other">weather code %1$d</string>
+
+    <!-- Problems during recording; at the end, the reason given by Android -->
+    <string name="error_search">Bluetooth search failed (code %1$d)</string>
+    <string name="error_create">The file could not be created: %1$s</string>
+    <string name="error_write">The file could not be written: %1$s</string>
+    <string name="error_close">The file could not be closed: %1$s</string>
+    <string name="error_battery_saver">The battery saver note could not be saved: %1$s</string>
+</resources>

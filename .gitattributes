@@ -1,0 +1,4 @@
+# LF line endings everywhere, except for the Windows script.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary

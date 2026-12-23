@@ -1,0 +1,6 @@
+# Security headers, applied by Cloudflare. The page can connect only to itself and to OpenTopoMap: not even by mistake can a
+# recording be sent anywhere else. For the map tiles MapLibre uses both connect-src and img-src.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.tile.opentopomap.org; connect-src 'self' https://*.tile.opentopomap.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

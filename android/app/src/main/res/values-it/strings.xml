@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts in Italian. The base ones, in English, are in values/strings.xml: every phrase goes in both (LanguagesTest). -->
+<resources>
+    <!-- The language of this file: the names of days and months are written in it (Language). -->
+    <string name="language">it</string>
+
+    <!-- Main screen -->
+    <string name="start">Avvia registrazione</string>
+    <string name="stop">Ferma</string>
+    <string name="change_thermometer">Cambia termometro</string>
+    <string name="choose_thermometer">Scegli il termometro</string>
+    <string name="recordings_and_maps">Registrazioni e mappe</string>
+    <string name="thermometer">Termometro</string>
+    <string name="stopped">Registrazione ferma</string>
+    <string name="stopped_no_thermometer">Premi «Avvia registrazione» per cercare i termometri vicini</string>
+    <string name="choose">Cerco i termometri vicini: tocca quello da usare</string>
+    <string name="listening">In attesa del primo segnale…</string>
+    <string name="recording_status">Registro, ultimo segnale %1$d s fa</string>
+    <string name="silence">Il termometro non si sente più: forse è troppo lontano.</string>
+    <string name="gps_lost">Il GPS non aggiorna più la posizione: le letture di adesso non andranno sulla mappa.</string>
+    <string name="battery_saver">Il risparmio energetico è attivo: a schermo spento il telefono ferma il GPS e la posizione non viene registrata. Spegnilo prima di partire.</string>
+    <string name="bluetooth_off">Il Bluetooth è spento: quando torna acceso la registrazione riprende da sola.</string>
+    <string name="make_note">Segna una sensazione</string>
+    <string name="note_ready_made">Cosa senti adesso, qui?</string>
+    <string name="colder">Più freddo</string>
+    <string name="warmer">Più caldo</string>
+    <string name="humid_air">Aria umida</string>
+    <string name="wind">Vento</string>
+    <string name="note_free_text">Oppure con parole tue</string>
+    <string name="note_example">Per esempio: freddo alle mani</string>
+    <string name="note_saved">Sensazione segnata</string>
+    <string name="note_saved_without_place">Segnata, ma senza posizione: il GPS non è aggiornato</string>
+    <string name="note_not_saved">Non riesco a salvare la sensazione.</string>
+    <string name="open_battery_saver">Apri risparmio energetico</string>
+    <string name="gps">%1$d m, %2$d s fa</string>
+    <string name="gps_missing">in attesa</string>
+    <string name="gps_waiting">In attesa del GPS…</string>
+    <string name="details">Umidità %1$d%%\nPercepita %2$.1f °C\nBatteria %3$s\nSegnale %4$d dBm\nGPS %5$s\nLetture %6$,d</string>
+    <string name="minutes_ago">−%1$d min</string>
+    <string name="now">ora</string>
+    <string name="small_chart">Grafico della temperatura, ultimi 30 minuti. Tocca per ingrandirlo.</string>
+    <string name="small_map">Mappa di dove sei. Tocca per vedere tutto il percorso.</string>
+    <string name="nearby_thermometer">%1$s, %2$s °C\n%3$s, %4$d dBm</string>
+
+    <!-- List, map and full-screen chart -->
+    <string name="back">Torna indietro</string>
+    <string name="go_to_chart">Vedi il grafico</string>
+    <string name="go_to_map">Vedi la mappa</string>
+    <string name="settings">Impostazioni della registrazione</string>
+    <string name="title_heading">Titolo</string>
+    <string name="title_not_saved">Non riesco a salvare il titolo.</string>
+    <string name="save">Salva</string>
+    <string name="cancel">Annulla</string>
+    <string name="no_title">Senza titolo</string>
+    <string name="weather">Meteo</string>
+    <string name="weather_source">Dati meteo di Open-Meteo.com</string>
+    <string name="link">Link</string>
+    <string name="link_explanation">Pubblica l\'uscita su una pagina web, visibile a chiunque abbia il link. Dura 30 giorni. I primi e gli ultimi 200 metri non si vedono.</string>
+    <string name="link_active">%1$s\nScade il %2$s</string>
+    <string name="create_link">Crea link</string>
+    <string name="send_link">Manda il link</string>
+    <string name="delete_link">Elimina link</string>
+    <string name="creating_link">Creo il link…</string>
+    <string name="link_too_short">Percorso troppo corto: tolti i primi e gli ultimi 200 metri non resta nulla da far vedere.</string>
+    <string name="link_too_many">Per oggi sono stati creati troppi link. Riprova domani.</string>
+    <string name="link_not_created">Non riesco a creare il link. Controlla la connessione e riprova.</string>
+    <string name="link_deleted">Link eliminato. Può restare visibile ancora per un minuto.</string>
+    <string name="link_not_deleted">Non riesco a eliminare il link: scadrà da solo.</string>
+    <string name="sharing">File</string>
+    <string name="share">Condividi i file</string>
+    <string name="deletion">Eliminazione</string>
+    <string name="delete_recording">Elimina registrazione</string>
+    <string name="delete_forever">Elimina per sempre</string>
+    <string name="delete_question">Eliminare «%1$s»?</string>
+    <string name="delete_warning">Verrà cancellata dal telefono e non si potrà recuperare.</string>
+    <string name="delete_while_recording">Per eliminarla, prima ferma la registrazione.</string>
+    <string name="not_deleted">Non riesco a eliminare la registrazione.</string>
+    <string name="recordings">Registrazioni</string>
+    <string name="tap_recording">Toccane una per vedere la mappa, darle un titolo, condividerla o eliminarla.</string>
+    <string name="no_recordings">Non c\'è ancora nessuna registrazione. Se ne hai esportate, le importi dall\'icona in alto.</string>
+    <plurals name="summary">
+        <item quantity="one">%1$d lettura, da %2$.1f a %3$.1f °C</item>
+        <item quantity="other">%1$,d letture, da %2$.1f a %3$.1f °C</item>
+    </plurals>
+    <string name="no_readings">Nessuna lettura</string>
+    <string name="unreadable">File non leggibile</string>
+    <string name="no_positions">Nessuna delle %1$,d letture ha una posizione attendibile: non c\'è nulla da mettere sulla mappa.</string>
+    <string name="tap_point">%1$,d letture. Tocca un punto per leggerlo.</string>
+    <string name="tap_point_partial">%1$,d letture su %2$,d, le altre sono senza posizione. Tocca un punto per leggerlo.</string>
+    <string name="reading">Ore %1$s: %2$.1f °C, umidità %3$d%%\nPercepita %4$.1f °C, senza contare il vento</string>
+    <string name="min_label">min %1$.1f°</string>
+    <string name="max_label">max %1$.1f°</string>
+    <string name="in_purple">In viola le sensazioni segnate.</string>
+    <string name="in_grey">In grigio i primi %1$.1f minuti: il termometro si stava assestando.</string>
+    <string name="note">«%1$s»\n%2$s</string>
+    <string name="note_alone">Ore %1$s, nessuna lettura vicina</string>
+    <string name="temperature">Temperatura</string>
+    <string name="feels_like">Percepita</string>
+    <string name="humidity">Umidità</string>
+
+    <!-- Export and import of all the recordings -->
+    <string name="export_and_import">Esporta e importa</string>
+    <string name="export_heading">Esportazione</string>
+    <string name="export_explanation">Salva tutte le registrazioni in un solo file, con titoli e sensazioni.\n\nIl file contiene i tuoi spostamenti: tienilo in un posto solo tuo. Le mappe scaricate non ci sono, si riscaricano.</string>
+    <string name="nothing_to_export">Non c\'è nessuna registrazione da esportare.</string>
+    <string name="export">Esporta tutto</string>
+    <string name="import_heading">Importazione</string>
+    <string name="import_explanation">Aggiunge le registrazioni di un file esportato. Quelle già sul telefono restano come sono.</string>
+    <string name="import_all">Importa da un file</string>
+    <string name="data_while_recording">Per esportare o importare, prima ferma la registrazione.</string>
+    <string name="exporting">Esporto le registrazioni…</string>
+    <string name="importing">Importo le registrazioni…</string>
+    <string name="close">Chiudi</string>
+    <plurals name="exported">
+        <item quantity="one">%1$d registrazione esportata. Il file è stato riletto e controllato.</item>
+        <item quantity="other">%1$,d registrazioni esportate. Il file è stato riletto e controllato.</item>
+    </plurals>
+    <string name="not_exported">Esportazione non riuscita: il file non è stato salvato bene. Riprova scegliendo una cartella del telefono, per esempio Download.</string>
+    <plurals name="imported">
+        <item quantity="one">%1$d registrazione importata.</item>
+        <item quantity="other">%1$,d registrazioni importate.</item>
+    </plurals>
+    <plurals name="already_present">
+        <item quantity="one">%1$d era già sul telefono, uguale.</item>
+        <item quantity="other">%1$,d erano già sul telefono, uguali.</item>
+    </plurals>
+    <plurals name="different">
+        <item quantity="one">%1$d era già sul telefono ma diversa da quella del file: è rimasta quella del telefono.</item>
+        <item quantity="other">%1$,d erano già sul telefono ma diverse da quelle del file: sono rimaste quelle del telefono.</item>
+    </plurals>
+    <string name="invalid_file">Non è un\'esportazione di Termovago, oppure il file è rovinato. Non ho importato nulla.</string>
+    <string name="not_imported">Importazione non riuscita, forse manca spazio sul telefono. Puoi ripeterla: non crea doppioni.</string>
+
+    <!-- Offline maps -->
+    <string name="offline_maps">Mappe senza rete</string>
+    <string name="area_shown">Inquadra la zona dell\'uscita: si scarica tutto ciò che vedi, %1$.0f × %2$.0f km.</string>
+    <string name="area_too_large">Zona troppo grande per una volta sola: ingrandisci la mappa.</string>
+    <string name="area_offline">Per scaricare una zona serve la rete.</string>
+    <string name="area_downloading">Scarico la zona: %1$d%%</string>
+    <string name="area_done">Zona scaricata: la trovi quando manca la rete.</string>
+    <string name="area_too_heavy">Questa zona pesa troppo per una volta sola: ingrandisci la mappa e riprova.</string>
+    <string name="area_error">Scaricamento non riuscito: controlla la rete e riprova.</string>
+    <string name="download_area">Scarica questa zona</string>
+    <string name="delete_maps">Elimina le mappe scaricate (%1$.0f MB)</string>
+    <string name="delete_maps_confirm">Tocca ancora per eliminarle</string>
+
+    <!-- Notifications -->
+    <string name="channel">Registrazione in corso</string>
+    <string name="notification">Registro temperatura e posizione</string>
+    <string name="notification_details">Percepita %2$.1f °C, umidità %1$d%%</string>
+    <string name="channel_below_zero">Avviso sotto zero</string>
+
+    <!-- Widget -->
+    <string name="widget_stopped">Non sto registrando. Tocca per aprire.</string>
+    <string name="widget_description">La temperatura mentre registri, con percepita e umidità.</string>
+    <string name="below_zero_text">%1$.1f °C alle %2$s</string>
+    <string name="below_zero">Temperatura sotto zero</string>
+    <string name="channel_battery_saver">Avviso risparmio energetico</string>
+    <string name="battery_saver_on">Risparmio energetico acceso</string>
+    <string name="battery_saver_on_text">Dalle %1$s il GPS può fermarsi a schermo spento. Tocca per spegnerlo.</string>
+    <string name="note_battery_saver">Risparmio energetico acceso: da qui il GPS può fermarsi</string>
+    <!-- The weather at the start and at the end (Weather.line): the pieces are joined with a dot in between -->
+    <string name="weather_start">Inizio %1$s</string>
+    <string name="weather_end">Fine %1$s</string>
+    <string name="weather_missing">meteo non ancora scaricato</string>
+    <string name="weather_degrees">%1$.1f °C</string>
+    <string name="weather_degrees_feels_like">%1$.1f °C, percepita %2$.1f °C</string>
+    <string name="weather_clouds">%1$s (nuvole %2$.0f%%)</string>
+    <string name="weather_rain">pioggia %1$.1f mm</string>
+    <string name="weather_sun">sole %1$.0f W/m²</string>
+    <string name="weather_wind">vento %1$.0f km/h</string>
+    <string name="weather_wind_gusts">vento %1$.0f km/h, raffiche %2$.0f km/h</string>
+    <string name="sky_clear">sereno</string>
+    <string name="sky_mainly_clear">quasi sereno</string>
+    <string name="sky_partly_cloudy">poco nuvoloso</string>
+    <string name="sky_overcast">coperto</string>
+    <string name="sky_fog">nebbia</string>
+    <string name="sky_drizzle">pioviggine</string>
+    <string name="sky_freezing_drizzle">pioviggine gelata</string>
+    <string name="sky_rain">pioggia</string>
+    <string name="sky_freezing_rain">pioggia gelata</string>
+    <string name="sky_snow">neve</string>
+    <string name="sky_showers">rovesci</string>
+    <string name="sky_snow_showers">rovesci di neve</string>
+    <string name="sky_thunderstorm">temporale</string>
+    <string name="sky_thunderstorm_hail">temporale con grandine</string>
+    <string name="sky_other">codice meteo %1$d</string>
+
+    <!-- Problems during recording; at the end, the reason given by Android -->
+    <string name="error_search">Ricerca Bluetooth non riuscita (codice %1$d)</string>
+    <string name="error_create">Non riesco a creare il file: %1$s</string>
+    <string name="error_write">Non riesco a scrivere: %1$s</string>
+    <string name="error_close">Chiusura del file non riuscita: %1$s</string>
+    <string name="error_battery_saver">Non riesco a segnare il risparmio energetico: %1$s</string>
+</resources>

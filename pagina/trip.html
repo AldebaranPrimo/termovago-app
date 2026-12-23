@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- A trip opened from its link: map and chart side by side. server/server.js serves it under the key; the behaviour is in
+     src/trip.js. The presentation of the app is in en.html and it.html. The wording is in src/texts.js, here only its name. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A trip recorded with Termovago: the temperature along the route, on a map and a chart.">
+  <title>Termovago</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/trip.js"></script>
+</head>
+<body>
+  <header>
+    <div class="titles">
+      <h1 id="title"></h1>
+      <p id="date"></p>
+    </div>
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="40" height="40">Termovago</a>
+  </header>
+
+  <p id="weather" hidden><span id="weather-lines"></span>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener" data-text="weatherSource"></a></p>
+
+  <main id="waiting">
+    <div class="panel" role="status">
+      <h2 id="status"></h2>
+      <p id="status-detail"></p>
+      <a class="primary" id="go-home" href="/" data-text="whatIsIt" hidden></a>
+    </div>
+  </main>
+  <main id="view" hidden>
+    <section data-label="map">
+      <div class="drawing">
+        <div id="map"></div>
+        <p id="no-position" hidden></p>
+      </div>
+      <div class="below" id="legend">
+        <div class="scale"></div>
+        <div class="numbers"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+    <section data-label="chart">
+      <div class="choices">
+        <button type="button" data-quantity="temperature" aria-pressed="true" data-text="temperature"></button>
+        <button type="button" data-quantity="feelsLike" aria-pressed="false" data-text="feelsLike"></button>
+        <button type="button" data-quantity="humidity" aria-pressed="false" data-text="humidity"></button>
+        <button type="button" id="see-all" data-text="seeAll" hidden></button>
+      </div>
+      <div class="drawing">
+        <canvas id="chart" role="img" data-label="chartDescribed"></canvas>
+      </div>
+      <p class="below" id="detail"></p>
+    </section>
+  </main>
+  <footer id="report" hidden><a data-text="report"></a></footer>
+</body>
+</html>

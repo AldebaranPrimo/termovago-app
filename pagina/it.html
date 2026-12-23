@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- The home page: what Termovago is and how to get it. At the top, a walk to follow (src/home.js). Trips opened from a link are in
+     trip.html. The texts follow the README. Change en.html first, then it.html, together. noindex until the app is public. -->
+<html lang="it" data-language="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Termovago è un'app Android che registra un termometro Bluetooth insieme alla posizione e colora il percorso secondo la temperatura.">
+  <title>Termovago: la temperatura lungo il percorso</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/home.css">
+  <script type="module" src="/src/home.js"></script>
+</head>
+<body>
+  <div class="hero">
+    <header>
+      <img src="/icon.svg" alt="" width="44" height="44">
+      <span>Termovago</span>
+      <a class="language" href="/en" lang="en" hreflang="en">English</a>
+    </header>
+    <div class="intro">
+      <div class="words">
+        <h1>Il tuo giro, colorato dalla temperatura</h1>
+        <p>Un'app Android che legge un termometro Bluetooth mentre cammini o pedali, e disegna il percorso dal blu al rosso.
+          Non serve a niente, ma è divertente.</p>
+        <a class="play" href="https://play.google.com/apps/internaltest/4701527243217540140">Apri su Google Play</a>
+        <p class="note">Per ora è in prova su invito: il collegamento funziona solo per chi è stato invitato.</p>
+      </div>
+      <div class="demo">
+        <svg id="walk" aria-hidden="true">
+          <g id="line"></g>
+          <g id="notes"></g>
+          <circle id="marker" r="20"></circle>
+        </svg>
+        <p class="reading"><strong id="degrees"></strong> <span id="moment"></span></p>
+        <input id="slider" type="range" min="0" value="0" aria-label="Percorri il giro">
+        <p class="note">Un giro inventato intorno alle Tre Cime di Lavaredo. Trascina il cursore per percorrerlo.</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="name">
+      <div>
+        <h2>Perché si chiama Termovago</h2>
+        <p><i>Termo</i>, come in termometro. <i>Girovago</i>, chi va in giro di qua e di là senza una meta precisa. Termovago è un
+          termometro che fa la stessa cosa. Il nome descrive bene l'app, e un po' anche chi la usa.</p>
+      </div>
+      <div>
+        <h2>A che cosa serve?</h2>
+        <p>Ad andare a spasso con un termometro attaccato alla giacca. Utilità pratica: nessuna, che si sappia. È un divertimento, nato
+          per togliersi il dubbio se in quella curva faccia davvero più freddo.</p>
+        <p>Se qualcuno le trova uno scopo serio, <a href="mailto:app@marcopreti.it">basta scrivere</a>: la notizia sarà accolta con
+          stupore.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <img src="../docs/immagini/in-cammino.webp" width="540" height="1095" loading="lazy"
+        alt="La schermata durante la registrazione: 3,7 gradi, il grafico degli ultimi 30 minuti, la mappa piccola, umidità e temperatura percepita">
+      <div>
+        <h2>Registra con il telefono in tasca</h2>
+        <p>Temperatura e umidità si registrano ogni 2 secondi, anche a schermo spento. La temperatura si legge nella notifica e nel
+          widget, senza aprire l'app.</p>
+        <p>Se in un punto si sente più freddo, o tira vento, basta un tocco per segnarlo. Al ritorno si confronta con ciò che ha
+          misurato il termometro.</p>
+        <p>Dove il telefono non prende si usa la mappa scaricata prima di partire.</p>
+      </div>
+    </section>
+
+    <section class="step reversed">
+      <img src="../docs/immagini/mappa.webp" width="540" height="1095" loading="lazy"
+        alt="La mappa di un giro alle Tre Cime: il percorso è blu sul lato in ombra e giallo al sole; un cerchio viola segna dove è stato sentito più freddo">
+      <div>
+        <h2>Dove faceva più freddo, dove più caldo</h2>
+        <p>La mappa segna i due punti estremi del giro. Un tocco su un punto dice ora, temperatura, umidità e temperatura
+          percepita; il grafico mostra la stessa uscita minuto per minuto.</p>
+        <p>Accanto c'è il meteo della zona alla partenza e all'arrivo, con sole e vento: aiuta a capire che cosa ha misurato il
+          termometro.</p>
+      </div>
+    </section>
+
+    <section class="needs">
+      <div>
+        <h2>Che cosa serve</h2>
+        <ul>
+          <li>Un telefono con Android 13 o successivo.</li>
+          <li>Un termometro Bluetooth SwitchBot: Meter, Meter Plus, Outdoor Meter, Meter Pro o Meter Pro CO2. L'app è stata provata con
+            l'Outdoor Meter.</li>
+          <li>Potrebbe funzionare anche un termometro di un'altra marca, se trasmette i dati nello stesso formato. Per ora non se ne
+            conosce nessuno. Se ne trovi uno, <a href="mailto:app@marcopreti.it">scrivi</a>.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Che cosa sapere prima</h2>
+        <ul>
+          <li>Il termometro è lento: impiega decine di secondi a seguire l'aria, e alcuni minuti quando esce da una casa riscaldata.</li>
+          <li>La temperatura percepita non tiene conto del vento.</li>
+          <li>Il risparmio energetico va spento prima di partire, altrimenti a schermo spento il telefono può fermare il GPS.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Dove restano i dati</h2>
+        <p>Sul telefono. Nessun account, nessuna pubblicità, nessuna statistica. Un percorso lascia il telefono solo quando si sceglie di mandarlo.</p>
+        <p>Le mappe arrivano da OpenTopoMap e OpenFreeMap, il meteo da Open-Meteo, che riceve la zona arrotondata a circa un
+          chilometro.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Un progetto personale di Marco Preti, non legato a SwitchBot. Contatti: <a href="mailto:app@marcopreti.it">app@marcopreti.it</a></p>
+    <p class="credits">Mappe © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM, ©
+      <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA). Dati meteo di <a href="https://open-meteo.com/">Open-Meteo.com</a>
+      (CC BY 4.0). Le schermate mostrano un'uscita inventata.</p>
+  </footer>
+</body>
+</html>

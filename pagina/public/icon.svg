@@ -1,0 +1,18 @@
+<!-- The page's icon: a copy of docs/immagini/icona.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="96" height="96">
+  <defs>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="78">
+      <stop offset="0" stop-color="#3FA9F5"/>
+      <stop offset="0.38" stop-color="#4FD1A5"/>
+      <stop offset="0.65" stop-color="#FFC93C"/>
+      <stop offset="1" stop-color="#FF4B3E"/>
+    </linearGradient>
+  </defs>
+  <rect x="18" y="18" width="72" height="72" rx="17" fill="#16263A"/>
+  <g transform="translate(54 54) scale(0.92) translate(-54 -54)" fill="none" stroke-linecap="round">
+    <path d="M37,33H60C78,33 78,53 60,53H50C33,53 33,73 50,73H64" stroke="#FFF" stroke-width="14"/>
+    <circle cx="67" cy="73" r="12.5" fill="#FFF"/>
+    <path d="M37,33H60C78,33 78,53 60,53H50C33,53 33,73 50,73H64" stroke="url(#trail)" stroke-width="8"/>
+    <circle cx="67" cy="73" r="9" fill="#FF4B3E"/>
+  </g>
+</svg>

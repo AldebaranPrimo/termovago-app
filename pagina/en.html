@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- The home page: what Termovago is and how to get it. At the top, a walk to follow (src/home.js). Trips opened from a link are in
+     trip.html. The texts follow the README. Change en.html first, then it.html, together. noindex until the app is public. -->
+<html lang="en" data-language="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Termovago is an Android app that records a Bluetooth thermometer together with your position, and colours your route by temperature.">
+  <title>Termovago: the temperature along your route</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/home.css">
+  <script type="module" src="/src/home.js"></script>
+</head>
+<body>
+  <div class="hero">
+    <header>
+      <img src="/icon.svg" alt="" width="44" height="44">
+      <span>Termovago</span>
+      <a class="language" href="/it" lang="it" hreflang="it">Italiano</a>
+    </header>
+    <div class="intro">
+      <div class="words">
+        <h1>Your route, coloured by temperature</h1>
+        <p>An Android app that reads a Bluetooth thermometer while you walk or cycle, and draws your route from blue to red. It is
+          completely useless, but good fun.</p>
+        <a class="play" href="https://play.google.com/apps/internaltest/4701527243217540140">Open on Google Play</a>
+        <p class="note">For now it is in testing by invitation: the link only works for people who have been invited.</p>
+      </div>
+      <div class="demo">
+        <svg id="walk" aria-hidden="true">
+          <g id="line"></g>
+          <g id="notes"></g>
+          <circle id="marker" r="20"></circle>
+        </svg>
+        <p class="reading"><strong id="degrees"></strong> <span id="moment"></span></p>
+        <input id="slider" type="range" min="0" value="0" aria-label="Follow the walk">
+        <p class="note">A made-up walk around the Tre Cime di Lavaredo, in the Dolomites. Drag the slider to follow it.</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="name">
+      <div>
+        <h2>Why it is called Termovago</h2>
+        <p>The name is a small Italian joke. <i lang="it">Termo</i> comes from <i lang="it">termometro</i>, thermometer. A <i
+          lang="it">girovago</i> is a wanderer, someone who roams about with no particular destination. Termovago is a thermometer that
+          does just that. It describes the app well, and possibly whoever uses it.</p>
+      </div>
+      <div>
+        <h2>What is it good for?</h2>
+        <p>Going for a walk with a thermometer clipped to your jacket. Practical uses: none known so far. It is just for fun, born to
+          settle whether that bend in the road really is colder.</p>
+        <p>If you find a serious purpose for it, <a href="mailto:app@marcopreti.it">do write</a>: the news will be received with
+          astonishment.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <img src="../docs/immagini/en/in-cammino.webp" width="540" height="1060" loading="lazy"
+        alt="The screen while recording: 3.7 degrees, the chart of the last 30 minutes, the small map, humidity and feels-like temperature">
+      <div>
+        <h2>It records with your phone in your pocket</h2>
+        <p>Temperature and humidity are recorded every 2 seconds, even with the screen off. You can read the temperature in the
+          notification and in the widget, without opening the app.</p>
+        <p>If a spot feels colder, or the wind picks up, one tap makes a note of it. Back home, you compare it with what the
+          thermometer measured.</p>
+        <p>Where there is no signal, you use the map you downloaded before setting out.</p>
+      </div>
+    </section>
+
+    <section class="step reversed">
+      <img src="../docs/immagini/en/mappa.webp" width="540" height="1060" loading="lazy"
+        alt="The map of a walk around the Tre Cime: the route is blue on the shaded side and yellow in the sun; a purple circle marks where it felt colder">
+      <div>
+        <h2>Where it was coldest, where it was warmest</h2>
+        <p>The map marks the two extremes of your trip. Tap a point for the time, temperature, humidity and what it
+          felt like; the chart shows the same trip minute by minute.</p>
+        <p>Next to it is the local weather at the start and at the end, with sun and wind: it helps to understand what the
+          thermometer measured.</p>
+      </div>
+    </section>
+
+    <section class="needs">
+      <div>
+        <h2>What you need</h2>
+        <ul>
+          <li>A phone with Android 13 or later.</li>
+          <li>A SwitchBot Bluetooth thermometer: Meter, Meter Plus, Outdoor Meter, Meter Pro or Meter Pro CO2. The app was tested with the
+            Outdoor Meter.</li>
+          <li>A thermometer from another brand might work too, if it broadcasts its data in the same format. None is known so far. If
+            you find one, <a href="mailto:app@marcopreti.it">do write</a>.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <ul>
+          <li>The thermometer is slow: it takes tens of seconds to follow the air, and a few minutes after leaving a heated house.</li>
+          <li>The feels-like temperature does not take the wind into account.</li>
+          <li>Turn battery saver off before you set out, or the phone may stop GPS when the screen is off.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Where your data stays</h2>
+        <p>On your phone. No account, no ads, no analytics. A route leaves your phone only when you choose to send it.</p>
+        <p>Maps come from OpenTopoMap and OpenFreeMap, weather from Open-Meteo, which receives your area rounded to about one
+          kilometre.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>A personal project by Marco Preti, not affiliated with SwitchBot. Contact: <a href="mailto:app@marcopreti.it">app@marcopreti.it</a></p>
+    <p class="credits">Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM, ©
+      <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA). Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>
+      (CC BY 4.0). The screenshots show a made-up trip.</p>
+  </footer>
+</body>
+</html>

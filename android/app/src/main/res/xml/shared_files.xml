@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The folders "Share the files" can take files from: only the recordings one. Its name is kept in Italian because the
+     recordings already saved on phones are there. -->
+<paths>
+    <external-files-path name="registrazioni" path="registrazioni/" />
+</paths>
