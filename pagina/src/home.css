@@ -25,11 +25,11 @@ a { color: inherit; text-underline-offset: 3px; }
 .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: center; padding-top: 24px; }
 h1 { font-size: clamp(36px, 4.3vw, 68px); font-weight: 750; }
 .words > p { margin-top: 24px; font-size: 20px; color: #dfe6ed; }
-.play {
-  display: inline-block; margin-top: 32px; padding: 14px 28px; border-radius: 28px; background: var(--accent); color: var(--night);
-  font-weight: 700; text-decoration: none;
-}
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.buttons a { padding: 14px 28px; border: 2px solid var(--accent); border-radius: 30px; font-weight: 700; text-decoration: none; }
+.play { background: var(--accent); color: var(--night); }
 .play:hover { background: #ffd566; }
+.source:hover { background: #ffffff1a; }
 .hero .note { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--night-muted); }
 
 /* The walk to follow, drawn by home.js. */
