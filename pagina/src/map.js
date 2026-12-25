@@ -69,7 +69,9 @@ export class TripMap {
     this.ready = new Promise(done => this.map.once('style.load', done));
     this.map.on('movestart', e => this.moved ||= !!e.originalEvent);
     this.map.on('resize', () => this.moved || this.frame());
-    this.map.on('mousemove', e => onSelect(this.under(e.point)));
+    for (const event of ['mousemove', 'click']) {   // click: a finger that taps does not move
+      this.map.on(event, e => onSelect(this.under(e.point)));
+    }
     this.map.on('mouseout', () => onSelect(null));
   }
 

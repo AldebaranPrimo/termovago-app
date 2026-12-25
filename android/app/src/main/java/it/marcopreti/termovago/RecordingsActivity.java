@@ -1,7 +1,7 @@
 // List of the recordings made, newest first: the title if there is one, day and time, how many readings, from what temperature to
 // what temperature. A tap opens the map, where the recording can be given a title or deleted: on coming back here the list is
 // rebuilt. The one in progress appears too, with what it has written so far. The icon at the top opens the panel to export or
-// import them all. Opening this screen also completes any weather left without values.
+// import them all; at the bottom, the privacy policy. Opening this screen also completes any weather left without values.
 package it.marcopreti.termovago;
 
 import android.app.Activity;
@@ -77,6 +77,7 @@ public class RecordingsActivity extends Activity {
             TextView empty = Ui.text(this, 16, R.color.text_secondary, false);
             empty.setText(R.string.no_recordings);
             root.addView(empty, Ui.withMargin(this));
+            root.addView(Ui.privacyLink(this), Ui.withMargin(this));
             return;
         }
         TextView hint = Ui.text(this, 16, R.color.text_secondary, false);
@@ -86,6 +87,7 @@ public class RecordingsActivity extends Activity {
         for (File f : file) {
             append(f);
         }
+        root.addView(Ui.privacyLink(this), Ui.withMargin(this));
     }
 
     // Android asks where to save: the app needs no permissions, and sees only the file it created.

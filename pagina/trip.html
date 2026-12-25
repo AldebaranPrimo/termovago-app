@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- A trip opened from its link: map and chart side by side. server/server.js serves it under the key; the behaviour is in
+<!-- A trip opened from its link: map and chart side by side, or in tabs on a phone. server/server.js serves it under the key; the behaviour is in
      src/trip.js. The presentation of the app is in en.html and it.html. The wording is in src/texts.js, here only its name. -->
 <html lang="en">
 <head>
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/src/style.css">
   <script type="module" src="/src/trip.js"></script>
 </head>
-<body>
+<body data-tab="map">
   <header>
     <div class="titles">
       <h1 id="title"></h1>
@@ -22,8 +22,15 @@
     <a class="brand" href="/"><img src="/icon.svg" alt="" width="40" height="40">Termovago</a>
   </header>
 
-  <p id="weather" hidden><span id="weather-lines"></span>
-    <a href="https://open-meteo.com/" target="_blank" rel="noopener" data-text="weatherSource"></a></p>
+  <!-- Phones only (style.css): one part at a time, chosen here. On a wide screen everything is on view together. -->
+  <nav id="tabs" hidden>
+    <button type="button" data-tab="map" aria-pressed="true" data-text="map"></button>
+    <button type="button" data-tab="chart" aria-pressed="false" data-text="chart"></button>
+    <button type="button" data-tab="details" aria-pressed="false" data-text="details"></button>
+  </nav>
+
+  <div id="weather" hidden><div id="weather-lines"></div>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener" data-text="weatherSource"></a></div>
 
   <main id="waiting">
     <div class="panel" role="status">
@@ -33,7 +40,7 @@
     </div>
   </main>
   <main id="view" hidden>
-    <section data-label="map">
+    <section class="map" data-label="map">
       <div class="drawing">
         <div id="map"></div>
         <p id="no-position" hidden></p>
@@ -42,8 +49,9 @@
         <div class="scale"></div>
         <div class="numbers"><span></span><span></span><span></span></div>
       </div>
+      <p class="below reading" id="map-reading"></p>
     </section>
-    <section data-label="chart">
+    <section class="chart" data-label="chart">
       <div class="choices">
         <button type="button" data-quantity="temperature" aria-pressed="true" data-text="temperature"></button>
         <button type="button" data-quantity="feelsLike" aria-pressed="false" data-text="feelsLike"></button>
@@ -53,8 +61,9 @@
       <div class="drawing">
         <canvas id="chart" role="img" data-label="chartDescribed"></canvas>
       </div>
-      <p class="below" id="detail"></p>
+      <div class="below reading"><p id="chart-summary"></p><p id="chart-reading"></p></div>
     </section>
+    <section class="details" data-label="details"><p id="summary"></p></section>
   </main>
   <footer id="report" hidden><a data-text="report"></a></footer>
 </body>

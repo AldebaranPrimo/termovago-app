@@ -9,7 +9,10 @@ import { texts, translatePage } from './texts.js';
 const byId = id => document.getElementById(id);
 let shown = null;                  // the trip on view
 let map = null;                    // created with the first recording: before that there is no need to connect to OpenTopoMap
-const chart = new Chart(byId('chart'), select, zoomedIn => { byId('see-all').hidden = !zoomedIn; });
+const TOUCH = matchMedia('(pointer: coarse)').matches;   // a phone or a tablet, without a mouse
+// Lifting the finger does not clear what was touched, unlike a mouse moving away: it can be read at leisure, and in the other tab too.
+const pointed = selection => { if (selection || !TOUCH) { select(selection); } };
+const chart = new Chart(byId('chart'), pointed, zoomedIn => { byId('see-all').hidden = !zoomedIn; });
 
 // Start date and time, in the recording's time zone: "19 Sept 2026, 09:12".
 function date(r) {
@@ -68,7 +71,11 @@ function show(r) {
   // The weather at the start and at the end, if its file has arrived; the data licence asks for the link next to it.
   const { weather } = r;
   byId('weather').hidden = weather.length === 0;
-  byId('weather-lines').textContent = weather.map(m => weatherLine(m)).join('\n');
+  byId('weather-lines').replaceChildren(...weather.map(m => {
+    const line = document.createElement('p');
+    line.textContent = weatherLine(m);
+    return line;
+  }));
 
   r.settledMs = settledFrom(r.readings);
   const settled = r.readings.filter(p => p.ms >= r.settledMs);
@@ -82,21 +89,30 @@ function show(r) {
   byId('no-position').hidden = hasMap;
   byId('no-position').textContent = texts.noPosition(figures(r.readings.length, 0));
   if (hasMap) {
-    map ??= new TripMap(byId('map'), select);
+    map ??= new TripMap(byId('map'), pointed);
     map.show(r.points, r.notes, scale, r.settledMs, routeExtremes(r.points, r.settledMs, MIN_SPAN));
   }
+  byId('map-reading').style.visibility = hasMap ? '' : 'hidden';
   chart.show(r.readings, r.notes, r.settledMs);
+  byId('summary').textContent = byId('chart-summary').textContent = summary();
+  byId('tabs').hidden = false;
   select(null);
 }
 
-// Whatever is under the mouse, on the map or on the chart, is highlighted in both and described below the chart.
+// Whatever is under the mouse or the finger, on the map or on the chart, is highlighted in both and described below them; with nothing
+// selected, the same place says how to do it.
 function select(selection) {
   map?.highlight(selection);
   chart.highlight(selection);
-  byId('detail').textContent = selection ? describe(selection) : invitation();
+  const reading = selection && describe(selection);
+  const howToRead = texts.howToRead(shown.points.length > 0);
+  byId('chart-summary').hidden = !!selection;
+  byId('chart-reading').textContent = reading ?? (TOUCH ? texts.tapChart : howToRead);
+  byId('map-reading').textContent = reading ?? (TOUCH ? texts.tapRoute : howToRead);
 }
 
-function invitation() {
+// How many readings there are and what purple and grey stand for.
+function summary() {
   const all = shown.readings.length;
   const onMap = shown.points.length;
   const phrases = [onMap === all || onMap === 0 ? texts.readings(figures(all, 0))
@@ -108,7 +124,7 @@ function invitation() {
   if (settling > 0) {
     phrases.push(texts.inGrey(figures(settling / 60_000, 1)));
   }
-  return `${phrases.join(' ')}\n${texts.howToRead(onMap > 0)}`;
+  return phrases.join(' ');
 }
 
 function describe({ point, note }) {
@@ -128,15 +144,20 @@ function describe({ point, note }) {
 
 // ---- Controls ----
 
-byId('see-all').addEventListener('click', () => chart.showAll());
-for (const button of document.querySelectorAll('[data-quantity]')) {
-  button.addEventListener('click', () => {
-    for (const b of document.querySelectorAll('[data-quantity]')) {
-      b.setAttribute('aria-pressed', b === button);
-    }
-    chart.choose(button.dataset.quantity);
-  });
+// A group of buttons of which only one is pressed: "name" is their data- attribute, onChoice receives its value.
+function choice(name, onChoice) {
+  const buttons = document.querySelectorAll(`button[data-${name}]`);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+      onChoice(button.dataset[name]);
+    });
+  }
 }
+
+byId('see-all').addEventListener('click', () => chart.showAll());
+choice('quantity', quantity => chart.choose(quantity));
+choice('tab', tab => { document.body.dataset.tab = tab; });   // style.css shows the one chosen, on phones only
 
 translatePage();
 

@@ -120,7 +120,7 @@ Java, a single module and [MapLibre](https://maplibre.org) for the map. The page
 | `RecordingsActivity` | the list of recordings |
 | `MapActivity`, `ChartActivity`, `TrackActivity` | map and chart in full screen, and what they have in common |
 | `Archive`, `Transfer` | all the recordings in one file, and back |
-| `Panel`, `RecordingPanel`, `NotePanel`, `DataPanel` | the panels that slide up from the bottom |
+| `Panel`, `RecordingPanel`, `NotePanel`, `DataPanel`, `LocationPanel` | the panels that slide up from the bottom |
 | `Route`, `Basemap`, `SmallMap`, `MapWidth` | the coloured route, the map under it, and how much ground to show |
 | `AreaActivity`, `OfflineMap`, `Tiles` | downloading the map of an area |
 | `ChartView`, `TimeWindow`, `Quantity` | drawing the chart |

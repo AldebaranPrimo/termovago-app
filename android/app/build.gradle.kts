@@ -20,8 +20,8 @@ android {
         applicationId = "it.marcopreti.termovago"
         minSdk = 33
         targetSdk = 37
-        versionCode = 17
-        versionName = "0.14.0"
+        versionCode = 18
+        versionName = "0.15.0"
 
         buildConfigField("String", "PAGE", "\"https://termovago.tomita.it\"")
 

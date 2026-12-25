@@ -34,7 +34,7 @@ header p { color: var(--text-secondary); font-size: 14px; }
 .brand:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 #weather { padding: 8px 16px; border-radius: 8px; background: var(--surface); font-size: 14px; display: flex; flex-wrap: wrap; align-items: end; gap: 4px 16px; }
-#weather-lines { white-space: pre-line; flex: 1 1 auto; }
+#weather-lines { flex: 1 1 auto; }
 #weather a { color: var(--text-secondary); font-size: 13px; }
 
 #waiting { flex: 1; display: grid; place-items: center; }
@@ -65,7 +65,9 @@ section {
 #see-all { margin-left: auto; }
 /* Constant height: otherwise the map and the chart move when the text changes. */
 .below { height: 116px; padding: 10px 16px; flex: none; }
-#detail { white-space: pre-line; overflow: auto; }
+.reading { white-space: pre-line; overflow: auto; }
+/* These three are for phones, below: on a wide screen map, chart and texts are already on view together. */
+#tabs, #map-reading, section.details { display: none; }
 #legend { display: flex; flex-direction: column; justify-content: center; }
 /* The same colours and stops as COLORS and STOPS in rules.js. */
 .scale { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #3fa9f5, #4fd1a5 38%, #ffc93c 65%, #ff4b3e); }
@@ -74,15 +76,47 @@ section {
 footer { text-align: right; font-size: 13px; line-height: 1; }
 footer a { color: var(--text-secondary); }
 
-/* Narrow window, or phone: map above, chart below, and everything else shorter to leave them room. */
-@media (max-width: 800px) {
+/* Phone, upright or on its side, or narrow window: one part at a time, map, chart or details, so that each has the whole screen.
+   trip.js writes the chosen one in data-tab, on the body. */
+@media (max-width: 800px), (max-height: 500px) {
   body { gap: 8px; padding: 8px 8px 12px; }
-  #view { grid-template-columns: 1fr; grid-template-rows: minmax(0, 6fr) minmax(0, 5fr); gap: 8px; }
-  .brand { font-size: 16px; }
-  #weather { padding: 6px 12px; font-size: 12px; line-height: 1.35; }
-  #legend { height: 52px; }
-  #detail { height: 84px; padding: 6px 12px; font-size: 14px; }
-  .choices { padding: 8px 12px 0; }
+  header { min-height: 36px; }
+  header h1 { font-size: 17px; }
+  header p { font-size: 13px; }
+  .brand { gap: 6px; font-size: 14px; }
+  .brand img { width: 26px; height: 26px; }
+
+  #tabs { display: flex; flex: none; border-bottom: 1px solid var(--grid); }
+  #tabs button {
+    flex: 1; min-height: 36px; padding: 0; border-radius: 0; background: none; color: var(--text-secondary); font-size: 14px;
+    border-bottom: 3px solid transparent;
+  }
+  #tabs button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+  body:not([data-tab="details"]) #weather, body:not([data-tab="details"]) #report { display: none; }
+  body[data-tab="details"] #view { flex: none; }
+
+  #view { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  body:not([data-tab="map"]) section.map, body:not([data-tab="chart"]) section.chart { display: none; }
+  body[data-tab="details"] section.details { display: flex; }
+
+  .choices { gap: 6px; padding: 8px 12px 0; }
+  .choices button { min-height: 32px; padding: 0 12px; border-radius: 16px; font-size: 14px; }
+  #legend { height: 52px; padding: 6px 12px; }
+  /* Room for three lines: a note, its reading and the feels like. */
+  .reading { height: 70px; padding: 6px 12px; font-size: 14px; line-height: 1.35; }
+  #map-reading { display: block; }
+  #chart-summary { display: none; }
+  #weather, section.details { padding: 12px; border-radius: 16px; font-size: 15px; line-height: 1.45; }
+  #weather-lines p + p { margin-top: 10px; }
+}
+
+/* Phone on its side: buttons, legend and readings go beside the map and the chart, which take the whole height. */
+@media (max-height: 500px) {
+  body { gap: 6px; padding-bottom: 8px; }
+  #tabs button { min-height: 32px; }
+  section.map, section.chart { display: grid; grid-template: "drawing first" auto "drawing second" 1fr / minmax(0, 1fr) 240px; }
+  .drawing { grid-area: drawing; }
+  #legend, .choices { grid-area: first; }
   .choices { flex-wrap: wrap; }
-  button { padding: 0 14px; }
+  .reading { grid-area: second; height: auto; }
 }

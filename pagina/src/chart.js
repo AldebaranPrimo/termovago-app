@@ -60,6 +60,9 @@ export class Chart {
     this.canvas.addEventListener('pointerdown', e => {
       held = e.offsetX;
       this.canvas.setPointerCapture(e.pointerId);
+      if (this.area) {
+        this.onSelect(this.under(e.offsetX));   // a finger that taps does not move
+      }
     });
     this.canvas.addEventListener('pointermove', e => {
       if (!this.area) {

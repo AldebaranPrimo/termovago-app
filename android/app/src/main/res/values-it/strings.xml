@@ -111,6 +111,9 @@
     <string name="exporting">Esporto le registrazioni…</string>
     <string name="importing">Importo le registrazioni…</string>
     <string name="close">Chiudi</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="location_explanation">Durante una registrazione Termovago legge la posizione, anche quando l\'app è chiusa o non in uso, per abbinare un luogo a ogni temperatura. La registrazione resta sul telefono finché non scegli di condividerla.</string>
+    <string name="proceed">Continua</string>
     <plurals name="exported">
         <item quantity="one">%1$d registrazione esportata. Il file è stato riletto e controllato.</item>
         <item quantity="other">%1$,d registrazioni esportate. Il file è stato riletto e controllato.</item>

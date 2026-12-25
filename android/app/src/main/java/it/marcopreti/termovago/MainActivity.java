@@ -119,7 +119,7 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    // "Start recording": first the missing permissions, then the service. The notification is optional, the other two are not.
+    // "Start recording": first the missing permissions, with the reason for the location one, then the service. The notification is optional, the other two are not.
     private void start() {
         List<String> missing = new ArrayList<>();
         for (String p : new String[] {Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.ACCESS_FINE_LOCATION,
@@ -131,7 +131,12 @@ public class MainActivity extends Activity {
         if (missing.isEmpty()) {
             startRecordingService();
         } else {
-            requestPermissions(missing.toArray(new String[0]), 1);
+            Runnable request = () -> requestPermissions(missing.toArray(new String[0]), 1);
+            if (missing.contains(Manifest.permission.ACCESS_FINE_LOCATION)) {
+                new LocationPanel(this, request).show();
+            } else {
+                request.run();
+            }
         }
     }
 

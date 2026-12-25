@@ -56,6 +56,11 @@ section p, section ul { margin-top: 18px; }
 .needs ul { padding-left: 1.1em; }
 .needs li + li { margin-top: 10px; }
 
+.policy h1 { margin-top: 18px; font-size: clamp(28px, 3.4vw, 40px); }
+.policy li { max-width: 70ch; }
+.policy li + li { margin-top: 12px; }
+.policy section + section { border-top: 1px solid var(--line); }
+
 footer { padding: 40px var(--margin) 48px; border-top: 1px solid var(--line); font-size: 16px; }
 footer p + p { margin-top: 8px; }
 .credits { font-size: 14px; color: var(--muted); }

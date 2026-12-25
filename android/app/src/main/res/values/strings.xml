@@ -114,6 +114,10 @@
     <string name="exporting">Exporting the recordings…</string>
     <string name="importing">Importing the recordings…</string>
     <string name="close">Close</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <!-- Shown before Android asks for the permissions. Google wants it to say that location is read with the app closed. -->
+    <string name="location_explanation">During a recording, Termovago reads your location, even when the app is closed or not in use, to match each temperature with a place. The recording stays on your phone until you choose to share it.</string>
+    <string name="proceed">Continue</string>
     <plurals name="exported">
         <item quantity="one">%1$d recording exported. The file was read back and checked.</item>
         <item quantity="other">%1$,d recordings exported. The file was read back and checked.</item>

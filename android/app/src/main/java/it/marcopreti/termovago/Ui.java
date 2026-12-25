@@ -4,9 +4,12 @@ package it.marcopreti.termovago;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -121,5 +124,20 @@ final class Ui {
 
     static int dp(Context c, int value) {
         return Math.round(value * c.getResources().getDisplayMetrics().density);
+    }
+
+    // A small underlined text that opens a web page.
+    static TextView webLink(Activity a, int text, String address) {
+        TextView link = text(a, 13, R.color.text_secondary, false);
+        link.setText(text);
+        link.setPaintFlags(link.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
+        link.setPadding(0, dp(a, 10), 0, dp(a, 10));
+        link.setOnClickListener(v -> a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address))));
+        return link;
+    }
+
+    // The privacy policy, on the website: one page with every language, opened at the app's own.
+    static TextView privacyLink(Activity a) {
+        return webLink(a, R.string.privacy_policy, BuildConfig.PAGE + "/privacy#" + a.getString(R.string.language));
     }
 }
