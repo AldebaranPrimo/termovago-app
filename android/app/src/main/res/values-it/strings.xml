@@ -153,6 +153,11 @@
     <string name="notification_details">Percepita %2$.1f °C, umidità %1$d%%</string>
     <string name="channel_below_zero">Avviso sotto zero</string>
 
+    <!-- Watch -->
+    <string name="install_on_watch">Installa sull\'orologio</string>
+    <string name="watch_opened">Guarda l\'orologio: tocca «Installa» nella pagina di Termovago.</string>
+    <string name="watch_not_reached">L\'orologio non risponde. Controlla che sia vicino e collegato.</string>
+
     <!-- Widget -->
     <string name="widget_stopped">Non sto registrando. Tocca per aprire.</string>
     <string name="widget_description">La temperatura mentre registri, con percepita e umidità.</string>

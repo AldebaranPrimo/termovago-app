@@ -1,5 +1,6 @@
-// The app module: only Java and two libraries, MapLibre for the map (13.8.0 = latest stable on 15 December 2026) and
-// play-services-wearable to send the temperature to the watch (20.0.1 = latest stable on 28 December 2026, the same as :wear).
+// The app module: only Java, MapLibre for the map (13.8.0 = latest stable on 15 December 2026) and two libraries for the watch:
+// play-services-wearable to send it the temperature (20.0.1, the same as :wear) and wear-remote-interactions to open the Play Store
+// on it (1.2.0; both latest stable on 28 December 2026).
 // MapLibre already brings along androidx.core, which is named here, in the same version, to use its FileProvider in "Share the
 // files". JUnit is needed only for the tests of the pure logic (decoding, files, colours, times). minSdk 33 (Android 13): below it
 // other code would be needed, for permissions and for the choice of language.
@@ -21,8 +22,8 @@ android {
         applicationId = "it.marcopreti.termovago"
         minSdk = 33
         targetSdk = 37
-        versionCode = 20
-        versionName = "0.17.0"
+        versionCode = 21
+        versionName = "0.18.0"
 
         buildConfigField("String", "PAGE", "\"https://termovago.tomita.it\"")
 
@@ -87,5 +88,6 @@ dependencies {
     implementation("org.maplibre.gl:android-sdk:13.8.0")
     implementation("androidx.core:core:1.13.1")
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
+    implementation("androidx.wear:wear-remote-interactions:1.2.0")
     testImplementation("junit:junit:4.13.2")
 }

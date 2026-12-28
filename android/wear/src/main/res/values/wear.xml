@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Read by Google Play services, which tell the phone that this watch has Termovago: the phone app then stops offering "Install on
+     watch". Same name as CAPABILITY in WatchInstall.java, in the phone app: change them together. -->
+<resources>
+    <string-array name="android_wear_capabilities" translatable="false">
+        <item>termovago_watch</item>
+    </string-array>
+</resources>

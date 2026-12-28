@@ -157,6 +157,11 @@
     <string name="notification_details">Feels like %2$.1f °C, humidity %1$d%%</string>
     <string name="channel_below_zero">Below zero alert</string>
 
+    <!-- Watch -->
+    <string name="install_on_watch">Install on watch</string>
+    <string name="watch_opened">Look at your watch: tap “Install” on the Termovago page.</string>
+    <string name="watch_not_reached">The watch could not be reached. Check that it is nearby and connected.</string>
+
     <!-- Widget -->
     <string name="widget_stopped">Not recording. Tap to open.</string>
     <string name="widget_description">The temperature while you record, with feels like and humidity.</string>

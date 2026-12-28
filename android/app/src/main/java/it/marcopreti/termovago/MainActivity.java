@@ -1,7 +1,8 @@
 // Main screen: starts and stops the recording, lets the user choose the thermometer among those heard nearby, shows which
 // thermometer is in use and its temperature, with the chart of the last 30 minutes and a small map of the current position: a tap
 // opens them full screen, without stopping anything. While recording, the user can make a note of how it feels, which stays tied
-// to that moment and that place. It also leads to past recordings. It warns when the phone's battery saver would turn GPS off. It
+// to that moment and that place. It also leads to past recordings and, if a connected watch does not have the app yet, offers to
+// install it there. It warns when the phone's battery saver would turn GPS off. It
 // does not own the recording, which lives in RecordingService: it rereads its state every second.
 package it.marcopreti.termovago;
 
@@ -32,6 +33,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class MainActivity extends Activity {
 
@@ -57,6 +59,8 @@ public class MainActivity extends Activity {
     private Button makeNoteButton;
     private Button changeThermometerButton;
     private Button offline;
+    private Button installOnWatch;
+    private Set<String> watchesWithoutApp = Set.of();
     private LinearLayout choiceHeader;      // arrow and title while choosing or changing the thermometer
     private TextView choiceTitle;
     // The thermometer in use before "Change thermometer", to put it back if the user goes back; null if it is not being changed.
@@ -92,6 +96,11 @@ public class MainActivity extends Activity {
             map.resume();
         }
         update.run();
+        // Asked again at every return: in the meantime the app may have been installed, or the watch connected.
+        WatchInstall.findWatchesWithoutApp(this, watches -> {
+            watchesWithoutApp = watches;
+            show(RecordingService.state());
+        });
     }
 
     @Override
@@ -222,6 +231,7 @@ public class MainActivity extends Activity {
         makeNoteButton.setVisibility(s.active && s.file != null ? View.VISIBLE : View.GONE);
         changeThermometerButton.setVisibility(!s.active && name != null ? View.VISIBLE : View.GONE);
         offline.setVisibility(s.active ? View.GONE : View.VISIBLE);
+        installOnWatch.setVisibility(s.active || watchesWithoutApp.isEmpty() ? View.GONE : View.VISIBLE);
         if (name != null) {
             previousAddress = null;   // the new thermometer has been chosen, the change is over
         }
@@ -405,6 +415,11 @@ public class MainActivity extends Activity {
         offline.setText(R.string.offline_maps);
         offline.setOnClickListener(v -> startActivity(new Intent(this, AreaActivity.class)));
         root.addView(offline, Ui.withMargin(this));
+
+        installOnWatch = Ui.button(this, false);
+        installOnWatch.setText(R.string.install_on_watch);
+        installOnWatch.setOnClickListener(v -> WatchInstall.openPlayStore(this, watchesWithoutApp));
+        root.addView(installOnWatch, Ui.withMargin(this));
     }
 
     // A tile with rounded corners that clips its content.

@@ -138,7 +138,7 @@ plain JavaScript, with the same library.
 | `SharedTrip`, `TripLink` | what is published of a trip, and its link |
 | `Weather` | the weather at the start and at the end |
 | `Language`, `Ui`, `State`, `WidgetTemperatura` | numbers and dates, shared screen parts, what the service shows, the widget |
-| `Watch` | sends the temperature to the watch; what the watch does with it is in `android/wear/` |
+| `Watch`, `WatchInstall` | sending the temperature to the watch, and offering to install the app there; the watch app is in `android/wear/` |
 
 ## Licence
 
