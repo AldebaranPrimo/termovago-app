@@ -1,11 +1,11 @@
 // Foreground service: the heart of the app. It listens to the thermometer over Bluetooth, follows the position with GPS and
 // writes one row every 2 seconds and at every change of value (Sampler, Recording). It keeps going with the screen off and even
 // when the screen is closed; it stops only with "Stop", in the app or in the notification, which also shows the current
-// temperature, as the widget does (WidgetTemperatura). If Bluetooth is turned off, it waits for it to come back on and resumes in
-// the same recording. When the temperature drops below zero it says so with a separate silent notification (BelowZero); if
-// battery saver, which stops GPS, turns on, with a notification that vibrates. Until a thermometer has been chosen it only lists
-// the ones it hears (State.nearby) and does not record. At the first good position and at the end it fetches the weather of the
-// area (Weather). Actions: START (default), STOP, CHOOSE with the address of the thermometer.
+// temperature, as the widget (WidgetTemperatura) and the watch (Watch) do. If Bluetooth is turned off, it waits for it to come
+// back on and resumes in the same recording. When the temperature drops below zero it says so with a separate silent
+// notification (BelowZero); if battery saver, which stops GPS, turns on, with a notification that vibrates. Until a thermometer
+// has been chosen it only lists the ones it hears (State.nearby) and does not record. At the first good position and at the end
+// it fetches the weather of the area (Weather). Actions: START (default), STOP, CHOOSE with the address of the thermometer.
 // Everything runs on the main thread: that is where Android delivers both Bluetooth advertisements and positions.
 package it.marcopreti.termovago;
 
@@ -127,12 +127,15 @@ public class RecordingService extends Service {
     private PowerManager.WakeLock wakeLock;
     private String shownInNotification;
 
-    // The notification is rewritten only if something changes: every rewrite costs battery.
+    // The notification is rewritten only if something changes: every rewrite costs battery. The watch also receives the same lines
+    // once a minute, so that it knows the phone is still recording.
     private final Runnable updateNotification = new Runnable() {
         @Override
         public void run() {
             if (!(notificationTitle() + notificationText()).equals(shownInNotification)) {
                 getSystemService(NotificationManager.class).notify(ID_NOTIFICATION, notification());
+            } else if (Watch.due()) {
+                writeWatch();
             }
             mainHandler.postDelayed(this, NOTIFY_EVERY_MS);
         }
@@ -432,6 +435,7 @@ public class RecordingService extends Service {
             }
             Log.i(TAG, "stopped; rows " + state.track.readings.size());
             WidgetTemperatura.write(this, null, null);
+            Watch.write(this, false, "", "", Double.NaN);
         }
         super.onDestroy();
     }
@@ -443,9 +447,16 @@ public class RecordingService extends Service {
 
     // The temperature, as long as it is recent; otherwise what is going on.
     private String notificationTitle() {
-        boolean recent = state.reading != null && !state.bluetoothOff
+        return recent() ? Language.number("%.1f °C", state.reading.degrees()) : getString(R.string.notification);
+    }
+
+    private void writeWatch() {
+        Watch.write(this, true, notificationTitle(), notificationText(), recent() ? state.reading.degrees() : Double.NaN);
+    }
+
+    private boolean recent() {
+        return state.reading != null && !state.bluetoothOff
                 && SystemClock.elapsedRealtime() - state.lastSignalMs <= SILENCE_MS;
-        return recent ? Language.number("%.1f °C", state.reading.degrees()) : getString(R.string.notification);
     }
 
     private String notificationText() {
@@ -513,7 +524,7 @@ public class RecordingService extends Service {
         return PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
     }
 
-    // Permanent notification: tapping it opens the app, "Stop" ends the recording. The widget shows the same two lines.
+    // Permanent notification: tapping it opens the app, "Stop" ends the recording. Widget and watch show the same two lines.
     private Notification notification() {
         getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(
                 CHANNEL, getString(R.string.channel), NotificationManager.IMPORTANCE_LOW));
@@ -521,6 +532,7 @@ public class RecordingService extends Service {
                 new Intent(this, RecordingService.class).setAction(STOP), PendingIntent.FLAG_IMMUTABLE);
         shownInNotification = notificationTitle() + notificationText();
         WidgetTemperatura.write(this, notificationTitle(), notificationText());
+        writeWatch();
         return new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setColor(getColor(R.color.accent))

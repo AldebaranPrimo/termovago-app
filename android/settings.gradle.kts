@@ -1,4 +1,5 @@
-// Termovago's Android app: a single module, :app. What it does and how to install it: README.md in the repository root.
+// Termovago's Android app, :app, and its watch module (Wear OS), :wear. What they do and how to install them: README.md in the
+// repository root.
 pluginManagement {
     repositories {
         google()
@@ -13,4 +14,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "termovago"
-include(":app")
+include(":app", ":wear")

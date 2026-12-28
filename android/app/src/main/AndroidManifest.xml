@@ -3,8 +3,9 @@
      "connectedDevice" for the Bluetooth thermometer; this way it carries on with the screen off. BLUETOOTH_SCAN is without
      "neverForLocation": with that flag Android may hide some transmitters, and the location permission is needed anyway. INTERNET
      is needed for the basemap, the weather and the links: the recordings leave the phone only with "Share the files", "Export
-     all" and "Create link", but whoever provides the basemap sees which areas are viewed or downloaded, and the weather service
-     receives the area rounded to about one kilometre. ACCESS_NETWORK_STATE tells whether there is a connection, to
+     all" and "Create link"; the watch, if there is one, receives only the lines of the notification, the temperature and the time
+     they were sent (Watch.java), through Google's Data Layer, which may pass through Google's servers when the two are apart. Whoever provides the basemap sees which areas are
+     viewed or downloaded, and the weather service receives the area rounded to about one kilometre. ACCESS_NETWORK_STATE tells whether there is a connection, to
      switch to the downloaded map when there is none. allowBackup off: the recordings show where the user has been and must not
      end up in Google's backup. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">

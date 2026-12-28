@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manifest of the watch app. No permissions: it neither listens to the thermometer nor reads the position, it only shows what the
+     phone sends through Google's Data Layer. standalone false: without the phone app it has nothing to show. allowBackup off as on
+     the phone. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.type.watch" />
+
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher" android:theme="@android:style/Theme.DeviceDefault"
+        android:allowBackup="false">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="false" />
+
+        <!-- exported: the tile and the watch face, which belong to the system, open it. -->
+        <activity android:name=".MainActivity" android:exported="true" android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Called by Google Play services when the phone writes something under /termovago. -->
+        <service android:name=".PhoneListener" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/termovago" />
+            </intent-filter>
+        </service>
+
+        <service android:name=".TemperatureTile" android:exported="true" android:label="@string/tile_label"
+            android:description="@string/tile_description" android:icon="@drawable/ic_notification"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+            <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@mipmap/ic_launcher" />
+        </service>
+
+        <!-- UPDATE_PERIOD_SECONDS 0: it is redrawn only when the phone sends something. -->
+        <service android:name=".TemperatureComplication" android:exported="true"
+            android:label="@string/complication_label" android:icon="@drawable/ic_notification"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SHORT_TEXT" />
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0" />
+        </service>
+    </application>
+</manifest>

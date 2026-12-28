@@ -6,6 +6,7 @@ android/.gradle/
 android/.kotlin/
 android/build/
 android/app/build/
+android/wear/build/
 android/local.properties
 
 # Web page: downloaded libraries and generated files.

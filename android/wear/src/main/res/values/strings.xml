@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phrases of the watch app, in British English, the base and fallback for every language. Another language: copy this file into
+     values-<language>/strings.xml and translate it, without app_name. LanguagesTest checks that every language has them all. -->
+<resources>
+    <string name="app_name" translatable="false">Termovago</string>
+    <string name="stopped">Not recording</string>
+    <string name="start_on_phone">Start recording on the phone.</string>
+    <string name="stale">No news from the phone</string>
+    <string name="stale_hint">It may be switched off or too far away.</string>
+    <string name="waiting">Recording, no temperature yet</string>
+    <string name="temperature_description">%1$.1f degrees</string>
+    <string name="tile_label">Temperature</string>
+    <string name="tile_description">The temperature while the phone records, with the feels-like temperature and the humidity.</string>
+    <string name="complication_label">Termovago temperature</string>
+</resources>

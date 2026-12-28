@@ -26,6 +26,8 @@ Le schermate mostrano un'uscita inventata.
 
 - **Registra** temperatura e umidità ogni 2 secondi insieme alla posizione, anche a schermo spento e con il telefono in tasca. La
   temperatura si legge nella notifica e nel widget.
+- **Al polso**: con un orologio Wear OS, un riquadro e il quadrante mostrano la temperatura mentre il telefono registra. È una novità, non
+  ancora provata su un orologio vero.
 - **Mostra** la temperatura, quella percepita, il grafico degli ultimi 30 minuti e una mappa piccola di dove sei.
 - **Segna una sensazione**: un tocco dove si sente più freddo, o tira vento. Poi si confronta con ciò che ha misurato il termometro.
 - **Funziona senza rete**: prima di partire si scarica la mappa della zona.
@@ -58,7 +60,8 @@ Nessun account, nessuna pubblicità, nessuna statistica. Le registrazioni restan
 esportano o si crea un link. [OpenTopoMap](https://opentopomap.org) vede quali parti della mappa si guardano,
 [OpenFreeMap](https://openfreemap.org) quali zone si scaricano, e [Open-Meteo](https://open-meteo.com) riceve la zona, arrotondata a circa un
 chilometro, all'inizio e alla fine di ogni registrazione. I link li tiene il server in `pagina/server/`, su Cloudflare: chiunque abbia il
-link può vedere l'uscita.
+link può vedere l'uscita. Un orologio Wear OS abbinato riceve temperatura, percepita e umidità, mai la posizione, tramite Google Play
+Services: via Bluetooth o, quando telefono e orologio sono lontani, attraverso i server di Google.
 
 ## Compilare e installare
 
@@ -74,6 +77,9 @@ Con il debug USB o wireless acceso sul telefono (`adb` sta in `platform-tools`, 
 ```
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
+
+Lo stesso `./gradlew test assembleRelease` compila anche l'app per l'orologio. Con il debug wireless acceso sull'orologio (Wear OS 4 o successivo) si installa con
+`adb -s <orologio> install -r wear/build/outputs/apk/release/wear-release.apk`: parla solo con un'app del telefono compilata sullo stesso PC.
 
 Per lo sviluppo, `assembleDebug` compila «Termovago prova», un'app separata con registrazioni sue. La variante `play` è quella che l'autore
 carica sul Play Store: senza il file della chiave (`segreti/`, non nel repository) non si può firmare. La versione `release` è firmata con la
@@ -101,8 +107,8 @@ Per provare i link sul proprio PC: `npm run build` e `npx wrangler dev --port 87
 Le frasi dell'app sono in `android/app/src/main/res/values/strings.xml` (inglese britannico, usato per ogni lingua senza traduzione) e
 `values-it/strings.xml` (italiano). Per aggiungere una lingua si copia `values-it/strings.xml` in `values-<codice>/strings.xml` (per esempio
 `values-fr`), si scrive lo stesso codice nella frase `language` e si traduce il resto, lasciando i segnaposto come `%1$s`. Le frasi della
-pagina di un'uscita sono in `pagina/src/texts.js`. Le prove controllano che non manchi nulla. Una frase che suona naturale vale più di una
-traduzione alla lettera.
+pagina di un'uscita sono in `pagina/src/texts.js`, quelle dell'orologio in `android/wear/src/main/res/`. Le prove
+controllano che non manchi nulla. Una frase che suona naturale vale più di una traduzione alla lettera.
 
 ## Contribuire
 

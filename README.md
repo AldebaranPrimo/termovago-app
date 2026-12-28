@@ -27,6 +27,8 @@ destination. Termovago is a thermometer that does just that.
 
 - **Records** temperature and humidity every 2 seconds together with your position, even with the screen off and the phone in your pocket.
   You can read the temperature in the notification and in the home-screen widget.
+- **On your wrist**: with a Wear OS watch, a tile and the watch face show the temperature while the phone records. This part is new and has
+  not been tried on a real watch yet.
 - **Shows** the temperature, what it feels like, the chart of the last 30 minutes and a small map of where you are.
 - **Notes how it feels**: one tap where it feels colder, or the wind picks up. Later you compare it with what the thermometer measured.
 - **Works offline**: before setting out you download the map of the area.
@@ -58,7 +60,9 @@ format, start from `Reading.java` and from the Bluetooth filter in `RecordingSer
 No account, no ads, no analytics. The recordings stay on your phone, and leave it only when you share them, export them or create a link.
 [OpenTopoMap](https://opentopomap.org) sees which parts of the map you look at, [OpenFreeMap](https://openfreemap.org) which areas you
 download, and [Open-Meteo](https://open-meteo.com) receives your area, rounded to about one kilometre, at the start and at the end of each
-recording. Links are kept by the server in `pagina/server/`, on Cloudflare: anyone who has the link can see the trip.
+recording. Links are kept by the server in `pagina/server/`, on Cloudflare: anyone who has the link can see the trip. A paired Wear OS watch
+receives the temperature, the feels-like temperature and the humidity, never your location, through Google Play services: over Bluetooth
+or, when phone and watch are apart, through Google's servers.
 
 ## Building and installing
 
@@ -74,6 +78,9 @@ With USB or wireless debugging switched on on the phone (`adb` is in `platform-t
 ```
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
+
+The watch app is built by the same `./gradlew test assembleRelease`. With wireless debugging switched on on the watch (Wear OS 4 or later), install it with
+`adb -s <watch> install -r wear/build/outputs/apk/release/wear-release.apk`: it only talks to a phone app built on the same PC.
 
 For development, `assembleDebug` builds "Termovago prova", a separate app with recordings of its own. The `play` build type is the one the
 author uploads to Google Play: without its key file (`segreti/`, not in the repository) it cannot be signed. The release build is signed with
@@ -101,7 +108,8 @@ To try the links on your PC, run `npm run build` and `npx wrangler dev --port 87
 The app's texts are in `android/app/src/main/res/values/strings.xml` (British English, used for any language without a translation) and
 `values-it/strings.xml` (Italian). To add a language, copy `values-it/strings.xml` to `values-<code>/strings.xml` (for example `values-fr`),
 set its `language` text to the same code, and translate the rest keeping the placeholders such as `%1$s`. The texts of a trip's page are in
-`pagina/src/texts.js`. The tests check that nothing is missing. Texts that sound natural are worth more than literal ones.
+`pagina/src/texts.js`, those of the watch app in `android/wear/src/main/res/`. The tests check that nothing is
+missing. Texts that sound natural are worth more than literal ones.
 
 ## Contributing
 
@@ -111,7 +119,8 @@ are in Italian on purpose, because recordings already made use them.
 
 ## How it is made
 
-Java, a single module and [MapLibre](https://maplibre.org) for the map. The page is plain JavaScript, with the same library.
+Java, one module for the phone and one for the watch, and [MapLibre](https://maplibre.org) for the map. The page is
+plain JavaScript, with the same library.
 
 | File in `android/app/src/main/java/it/marcopreti/termovago/` | What it does |
 |---|---|
@@ -129,6 +138,7 @@ Java, a single module and [MapLibre](https://maplibre.org) for the map. The page
 | `SharedTrip`, `TripLink` | what is published of a trip, and its link |
 | `Weather` | the weather at the start and at the end |
 | `Language`, `Ui`, `State`, `WidgetTemperatura` | numbers and dates, shared screen parts, what the service shows, the widget |
+| `Watch` | sends the temperature to the watch; what the watch does with it is in `android/wear/` |
 
 ## Licence
 

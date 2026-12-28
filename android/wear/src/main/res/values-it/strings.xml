@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stopped">Non sto registrando</string>
+    <string name="start_on_phone">Avvia la registrazione sul telefono.</string>
+    <string name="stale">Nessuna notizia dal telefono</string>
+    <string name="stale_hint">Forse è spento o troppo lontano.</string>
+    <string name="waiting">Registro, temperatura non ancora arrivata</string>
+    <string name="temperature_description">%1$.1f gradi</string>
+    <string name="tile_label">Temperatura</string>
+    <string name="tile_description">La temperatura mentre il telefono registra, con percepita e umidità.</string>
+    <string name="complication_label">Temperatura Termovago</string>
+</resources>
