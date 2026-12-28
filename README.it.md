@@ -47,7 +47,7 @@ aggiungere un formato diverso si parte da `Reading.java` e dal filtro Bluetooth 
 ## Che cosa sapere prima
 
 - Serve un telefono con **Android 13** o successivo e processore ARM a 64 bit.
-- Il termometro è lento: impiega decine di secondi a seguire l'aria, e alcuni minuti quando esce da una casa riscaldata. Quei primi minuti
+- Il termometro è lento: impiega decine di secondi a seguire l'aria, e anche un quarto d'ora o più quando esce da una casa riscaldata. Quei primi minuti
   sono in grigio.
 - La temperatura percepita non tiene conto del vento.
 - Il risparmio energetico va spento prima di partire, altrimenti a schermo spento il telefono può fermare il GPS. L'app avvisa.

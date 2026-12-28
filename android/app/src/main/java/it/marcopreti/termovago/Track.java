@@ -20,15 +20,16 @@ final class Track {
     // No line is drawn between two readings further apart in time than this: what happened in between is unknown.
     static final long MAX_PAUSE_MS = 60_000;
 
-    // Settling: on leaving home the thermometer still shows the indoor temperature and takes a few minutes to follow the air. It
-    // has settled from the first instant at which, over the next 2 minutes, it changes by less than half a degree. On a real
-    // trip the rule gives 3.6 minutes, at 8.0 °C starting from 14.5, and it changes little when window and
-    // threshold are varied. The larger the difference between indoors and outdoors, the longer it lasts, going up as well as
-    // down. Beyond 10 minutes it is not settling but a real change of the air (a long descent into the valley), and nothing is
-    // excluded.
-    static final long SETTLING_WINDOW_MS = 120_000;
+    // Settling: on leaving home the thermometer still shows the indoor temperature and takes some minutes to follow the air. It
+    // has settled from the first instant at which, over the next 5 minutes, it changes by less than half a degree. The window must
+    // be that long because the value sent by the thermometer moves in steps of about half a degree: when the fall slows down, more
+    // than 2 minutes pass between one step and the next, and a shorter window takes a step for the end. On three real trips the
+    // rule gives 3.6 minutes (from 14.5 to 8.0 °C, walking), 14.9 (from 17.6 to 13.4, walking) and 17.8 (from 23.5 to 6.2, standing
+    // still at first: without moving air it takes much longer). It works going up as well as down. Beyond 30 minutes it is
+    // not settling but a real change of the air (a long descent into the valley), and nothing is excluded.
+    static final long SETTLING_WINDOW_MS = 5 * 60_000;
     static final int SETTLING_THRESHOLD_TENTHS = 5;
-    static final long MAX_SETTLING_MS = 10 * 60_000;
+    static final long MAX_SETTLING_MS = 30 * 60_000;
 
     private static final int COLUMNS = Recording.HEADER.split(",").length;
 
@@ -98,7 +99,7 @@ final class Track {
             }
             TrackPoint end = readings.get(after);
             if (end.ms < p.ms + SETTLING_WINDOW_MS) {
-                break;   // 2 minutes of readings are not there yet
+                break;   // a whole window of readings is not there yet
             }
             if (Math.abs(end.tenths - p.tenths) < SETTLING_THRESHOLD_TENTHS) {
                 return p.ms;

@@ -76,8 +76,18 @@ test('nothing to leave out: small difference, short recording, long fall', () =>
   assert.equal(minutes(trip(15, 20, 19.6, -0.2)), 0);
   assert.equal(minutes(trip(15, 18, 18, 0)), 0);
   assert.equal(minutes(trip(2, 14.5, 7.6, -0.6)), 0);
-  assert.equal(minutes(trip(20, 20, -10, -0.5)), 0);
+  assert.equal(minutes(trip(43, 20, -29.5, -0.5)), 0);
   assert.equal(settledFrom([]), -Infinity);
+});
+
+test('a step of the thermometer is not the end of the settling', () => {
+  // Half a degree every 4 minutes, down to 13.5.
+  const lines = [];
+  for (let s = 0; s < 30 * 60; s += 20) {
+    const ms = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    lines.push(line(ms, Math.max(13.5, 15.5 - 0.5 * Math.floor(s / 240)).toFixed(1), GOOD));
+  }
+  assert.equal(minutes(parse(...lines)), 16);
 });
 
 test('the coldest and the warmest, the first one if equal', () => {

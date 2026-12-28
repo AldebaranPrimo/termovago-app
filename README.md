@@ -48,7 +48,7 @@ format, start from `Reading.java` and from the Bluetooth filter in `RecordingSer
 ## Good to know
 
 - You need a phone with **Android 13** or later and a 64-bit ARM processor.
-- The thermometer is slow: it takes tens of seconds to follow the air, and a few minutes after leaving a heated house. Those first minutes
+- The thermometer is slow: it takes tens of seconds to follow the air, and a quarter of an hour or more after leaving a heated house. Those first minutes
   are shown in grey.
 - The feels-like temperature does not take the wind into account.
 - Turn battery saver off before you set out, or the phone may stop GPS when the screen is off. The app warns you.

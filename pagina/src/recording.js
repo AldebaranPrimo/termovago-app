@@ -102,11 +102,11 @@ export function parseWeather(text) {
 }
 
 // Settling, as Track.settledMs in the app: on leaving home the thermometer still shows the temperature indoors. It has settled from the
-// first instant at which, over the next 2 minutes, it changes by less than half a degree; beyond 10 minutes it is a real change of
-// the air and nothing is left out.
-const SETTLING_WINDOW_MS = 120_000;
+// first instant at which, over the next 5 minutes, it changes by less than half a degree; beyond 30 minutes it is a real change of
+// the air and nothing is left out. With a shorter window, a step of the thermometer (about half a degree) would pass for the end.
+const SETTLING_WINDOW_MS = 5 * 60_000;
 const SETTLING_THRESHOLD = 0.5;
-const SETTLING_MAX_MS = 10 * 60_000;
+const SETTLING_MAX_MS = 30 * 60_000;
 
 // The instant from which the thermometer has settled: earlier readings are grey and do not count for the colours nor for the coldest
 // and the warmest. It is the time of the first reading if there is nothing to leave out; -Infinity if there are no readings.
@@ -125,7 +125,7 @@ export function settledFrom(readings) {
     }
     const end = readings[later];
     if (end.ms < p.ms + SETTLING_WINDOW_MS) {
-      break;   // there are not yet 2 minutes of readings
+      break;   // a whole window of readings is not there yet
     }
     // In whole tenths, as in the app: with decimal numbers 0.5 could become 0.4999.
     if (Math.abs(Math.round(end.degrees * 10) - Math.round(p.degrees * 10)) < SETTLING_THRESHOLD * 10) {

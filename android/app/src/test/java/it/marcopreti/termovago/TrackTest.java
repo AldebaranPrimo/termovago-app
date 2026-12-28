@@ -95,7 +95,7 @@ public class TrackTest {
     public void excludesSettlingWhenLeavingHome() throws Exception {
         // From 14.5 to 7.6 degrees in 4 minutes, then steady: like the trip of 15 December 2026.
         Track t = trip(15, 14.5, 7.6, -0.6);
-        assertEquals("at 7.9 degrees, when over the next 2 minutes it only drops to 7.6", 220 / 60.0, minutes(t), 0.001);
+        assertEquals("at 7.9 degrees, when over the next 5 minutes it only drops to 7.6", 220 / 60.0, minutes(t), 0.001);
         assertTrue(t.settled().stream().allMatch(p -> p.tenths <= 80));
         assertEquals("the warmest is not the front door", List.of(), t.extremes());
     }
@@ -121,9 +121,21 @@ public class TrackTest {
     }
 
     @Test
-    public void aDropLongerThanTenMinutesIsNotSettling() throws Exception {
-        // A real descent into the valley: half a degree every 20 seconds for twenty minutes.
-        assertEquals(0, minutes(trip(20, 20, -10, -0.5)), 0);
+    public void aDropLongerThanHalfAnHourIsNotSettling() throws Exception {
+        // A real descent into the valley: half a degree every 20 seconds for 33 minutes, then steady for ten.
+        assertEquals(0, minutes(trip(43, 20, -29.5, -0.5)), 0);
+    }
+
+    @Test
+    public void aStepOfTheThermometerIsNotTheEnd() throws Exception {
+        // The thermometer moves in steps: half a degree every 4 minutes, as in the first minutes of the trip of 22 December 2026.
+        List<String> lines = new ArrayList<>();
+        for (int s = 0; s < 30 * 60; s += 20) {
+            double degrees = Math.max(13.5, 15.5 - 0.5 * (s / 240));
+            lines.add(line(String.format(java.util.Locale.ROOT, "%02d:%02d", s / 60, s % 60),
+                    String.format(java.util.Locale.ROOT, "%.1f", degrees), ",,,,,"));
+        }
+        assertEquals("only when it stops at 13.5", 16, minutes(read(lines.toArray(new String[0]))), 0.001);
     }
 
     @Test
